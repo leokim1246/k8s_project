@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: node-sch-5-pod
+spec:
+  containers:
+  - name: sch5
+    image: dbgurum/k8s-lab:initial
+  nodeSelector:
+    kubernetes.io/hostname: k8s-node3

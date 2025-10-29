@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: goapp-pod
+spec:
+  containers:
+  - name: goapp-pod
+    image: leokim94/goapp:2.0
+    ports:
+    - containerPort: 8080

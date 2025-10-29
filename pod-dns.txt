@@ -1,0 +1,12 @@
+Server:		20.96.0.10
+Address:	20.96.0.10:53
+
+111.156.111.10.in-addr.arpa	name = 10-111-156-111.redis-svc.default.svc.cluster.local
+
+pod "dns-verify" deleted from default namespace
+Server:		20.96.0.10
+Address:	20.96.0.10:53
+
+10.0.96.20.in-addr.arpa	name = kube-dns.kube-system.svc.cluster.local
+
+pod "dns-verify" deleted from default namespace

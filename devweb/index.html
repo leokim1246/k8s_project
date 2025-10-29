@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>가장 소중한 사람에게</title>
+    <style>
+        /* 페이지 전체 스타일 */
+        body {
+            display: flex; /* 내용을 중앙에 배치하기 위해 flexbox 사용 */
+            justify-content: center; /* 가로 중앙 정렬 */
+            align-items: center; /* 세로 중앙 정렬 */
+            min-height: 100vh; /* 뷰포트 전체 높이 사용 */
+            margin: 0;
+            background-color: #f7f3e8; /* 부드러운 배경색 */
+            font-family: 'Gothic A1', 'Malgun Gothic', sans-serif; /* 예쁜 글꼴 설정 */
+            color: #333;
+            overflow: hidden; /* 애니메이션 경계 설정 */
+        }
+
+        /* 구글 폰트 임포트 (Gothic A1 폰트 사용) */
+        @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@700;800&display=swap');
+        
+        /* 메시지 컨테이너 스타일 */
+        .message-container {
+            text-align: center; /* 텍스트 가운데 정렬 */
+            padding: 40px;
+            border-radius: 20px; /* 모서리 둥글게 */
+            background: linear-gradient(135deg, #ffffff, #ffe0e6); /* 은은한 그라데이션 배경 */
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); /* 입체적인 그림자 */
+            animation: fadeIn 2s ease-in-out; /* 부드러운 등장 애니메이션 */
+            max-width: 90%; /* 너무 커지지 않도록 최대 너비 설정 */
+        }
+
+        /* 메인 메시지 스타일 */
+        .main-message {
+            font-size: 3.5em; /* 매우 크게 설정 */
+            color: #ff6f91; /* 사랑스러운 분홍색 */
+            margin-bottom: 20px;
+            font-weight: 800; /* 매우 두꺼운 글씨 */
+            line-height: 1.3;
+            text-shadow: 2px 2px 4px rgba(255, 111, 145, 0.3); /* 은은한 텍스트 그림자 */
+        }
+
+        /* 서브 메시지 스타일 */
+        .sub-message {
+            font-size: 1.8em;
+            color: #4a4a4a;
+            font-weight: 700;
+            animation: pulse 2s infinite alternate; /* 두근거리는 애니메이션 */
+        }
+
+        /* 애니메이션 정의 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            from {
+                transform: scale(1);
+            }
+            to {
+                transform: scale(1.03);
+            }
+        }
+
+        /* 작은 하트 애니메이션 (옵션) */
+        .heart {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: #ff6f91;
+            transform: rotate(-45deg);
+            z-index: -1; /* 다른 요소 뒤로 배치 */
+            animation: floatUp 6s infinite ease-out;
+            opacity: 0;
+        }
+
+        .heart:before,
+        .heart:after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: #ff6f91;
+            border-radius: 50%;
+        }
+
+        .heart:before {
+            top: -7.5px;
+            left: 0;
+        }
+
+        .heart:after {
+            top: 0;
+            left: 7.5px;
+        }
+
+        /* 하트가 떠오르는 애니메이션 */
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(0) rotate(-45deg) scale(0.8);
+            }
+            20% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-500px) rotate(-45deg) scale(1.2);
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="message-container">
+        <div class="main-message">
+            현비야 너무 보고싶다
+        </div>
+        <div class="sub-message">
+            오늘 하루도 화이팅하자 사랑해❤️
+        </div>
+    </div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // 화면 너비 내에서 랜덤한 위치 설정
+            heart.style.left = Math.random() * 100 + 'vw';
+            
+            // 애니메이션 딜레이와 속도 랜덤 설정
+            heart.style.animationDelay = Math.random() * 4 + 's';
+            heart.style.animationDuration = Math.random() * 5 + 5 + 's';
+            
+            document.body.appendChild(heart);
+            
+            // 일정 시간 후 하트 제거 (메모리 관리)
+            setTimeout(() => {
+                heart.remove();
+            }, 10000);
+        }
+
+        // 0.3초마다 새로운 하트 생성
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>

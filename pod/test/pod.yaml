@@ -1,0 +1,100 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: label-pod-a
+  namespace: infra-team-ns1
+  labels:
+    type: infra1
+spec:
+  containers:
+  - name: pod-a-containers
+    image: dbgurum/k8s-lab:initial
+    
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: label-pod-b
+  namespace: infra-team-ns1
+  labels:
+    type: infra1
+spec:
+  containers:
+  - name: pod-b-containers
+    image: dbgurum/k8s-lab:initial
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: label-pod-c
+  namespace: infra-team-ns1
+  labels:
+    type: infra1
+spec:
+  containers:
+  - name: pod-c-containers
+    image: dbgurum/k8s-lab:initial
+
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: label-pod-x
+  namespace: infra-team-ns1
+  labels:
+    type: infra2
+spec:
+  containers:
+  - name: pod-x-containers
+    image: dbgurum/k8s-lab:initial
+---
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: label-pod-y
+  namespace: infra-team-ns1
+  labels:
+    type: infra2
+spec:
+  containers:
+  - name: pod-y-containers
+    image: dbgurum/k8s-lab:initial
+---
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: label-pod-z
+  namespace: infra-team-ns1
+  labels:
+    type: infra2
+spec:
+  containers:
+  - name: pod-z-containers
+    image: dbgurum/k8s-lab:initial
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: infra-svc1
+  namespace: infra-team-ns1
+spec:
+  selector:
+    type: infra1
+  ports:
+  - port: 7777
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: infra-svc2
+  namespace: infra-team-ns1
+spec:
+  selector:
+    type: infra2
+  ports:
+  - port: 7778
+

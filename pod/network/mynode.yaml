@@ -1,0 +1,125 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mynode1-pod
+  namespace: default
+  labels:
+    app: runnode1
+spec:
+  nodeName: k8s-node1
+  containers:
+  - name: mynode1-containers
+    image: leokim94/mynode:1.0
+    ports:
+    - containerPort: 8000
+    
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: mynode1-svc
+  namespace: default  
+spec:
+  selector:
+    app: runnode1
+  ports:
+  - port: 9001
+    targetPort: 8000
+  externalIPs:
+  - 192.168.56.201
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mynode2-pod
+  namespace: default
+  labels:
+    app: runnode2
+spec:
+  nodeName: k8s-node1
+  containers:
+  - name: mynode2-containers
+    image: leokim94/mynode:1.0
+    ports:
+    - containerPort: 8000
+    
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: mynode2-svc
+  namespace: default  
+spec:
+  selector:
+    app: runnode2
+  ports:
+  - port: 9002
+    targetPort: 8000
+  externalIPs:
+  - 192.168.56.201
+---
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mynode3-pod
+  namespace: default
+  labels:
+    app: runnode3
+spec:
+  nodeName: k8s-node1
+  containers:
+  - name: mynode3-containers
+    image: leokim94/mynode:1.0
+    ports:
+    - containerPort: 8000
+    
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: mynode3-svc
+  namespace: default  
+spec:
+  selector:
+    app: runnode3
+  ports:
+  - port: 9003
+    targetPort: 8000
+  externalIPs:
+  - 192.168.56.201
+---
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mynode4-pod
+  namespace: default
+  labels:
+    app: runnode4
+spec:
+  nodeName: k8s-node2
+  containers:
+  - name: mynode4-containers
+    image: leokim94/mynode:1.0
+    ports:
+    - containerPort: 8000
+    
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: mynode4-svc
+  namespace: default  
+spec:
+  selector:
+    app: runnode4
+  ports:
+  - port: 9004
+    targetPort: 8000
+  externalIPs:
+  - 192.168.56.202

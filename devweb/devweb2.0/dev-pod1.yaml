@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: devweb2-pod
+  namespace: default
+  labels:
+    app: dev2run
+spec:
+  containers:
+  - name: devweb2-containers
+    image: leokim94/devweb:2.4
+    ports:
+    - containerPort: 80

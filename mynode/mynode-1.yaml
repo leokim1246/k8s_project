@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mynode1-pod
+  namespace: default
+  labels:
+    app: runnode
+spec:
+  containers:
+  - name: mynode-containers
+    image: leokim94/mynode:1.0
+    ports:
+    - containerPort: 8000
