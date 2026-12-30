@@ -1,0 +1,13 @@
+# Secret and credential files (never commit)
+.env
+.env.*
+*secret*
+*Secret*
+*credential*
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+kubeconfig
+*kubeconfig*
